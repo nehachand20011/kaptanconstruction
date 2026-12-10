@@ -1,0 +1,102 @@
+<!-- Hero Section -->
+<section class="page-hero">
+  <div class="page-hero__bg">
+    <div class="page-hero__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="page-hero__content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item">
+            <a routerLink="/" class="breadcrumb__link">Home</a>
+          </li>
+          <li class="breadcrumb__separator" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+          </li>
+          <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">Projects</li>
+        </ol>
+      </nav>
+      <h1 class="page-hero__title">Our Projects</h1>
+      <p class="page-hero__description">
+        Explore our portfolio of completed and ongoing construction projects
+        across Turkey and beyond.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Listing -->
+<section class="section projects-listing">
+  <div class="container">
+    <!-- Category Filters -->
+    <div class="filter-bar">
+      @for (cat of categories; track cat.value) {
+        <button
+          class="filter-btn"
+          [class.filter-btn--active]="activeCategory() === cat.value"
+          (click)="setCategory(cat.value)"
+          type="button"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Projects Grid -->
+    @if (filteredProjects().length > 0) {
+      <div class="projects-grid">
+        @for (project of filteredProjects(); track project.id) {
+          <a [routerLink]="['/projects', project.slug]" class="project-card">
+            <div class="project-card__image">
+              <img [src]="project.imageUrl" [alt]="project.name" loading="lazy">
+              <div class="project-card__status" [class]="'project-card__status--' + project.status">
+                {{ project.status === 'completed' ? 'Completed' : project.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }}
+              </div>
+            </div>
+            <div class="project-card__content">
+              <span class="project-card__category">{{ project.category }}</span>
+              <h3 class="project-card__title">{{ project.name }}</h3>
+              <p class="project-card__location">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                {{ project.location }}
+              </p>
+              <p class="project-card__description">{{ project.shortDescription }}</p>
+              <span class="project-card__link">
+                View Project
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-state__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </div>
+        <h3 class="empty-state__title">No Projects Found</h3>
+        <p class="empty-state__description">
+          No projects match the selected category. Try selecting a different filter.
+        </p>
+        <button class="btn btn--dark" type="button" (click)="setCategory('all')">View All Projects</button>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__content">
+      <h2>Have a Project in Mind?</h2>
+      <p>
+        Let's discuss how Kaptan Construction can bring your vision to life with
+        quality, precision, and excellence.
+      </p>
+      <div class="cta-section__actions">
+        <a routerLink="/contact" class="btn btn--primary btn--lg">Contact Us</a>
+        <a routerLink="/services" class="btn btn--secondary btn--lg">Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>

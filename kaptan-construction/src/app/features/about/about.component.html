@@ -1,0 +1,306 @@
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <div class="page-hero__content">
+      <h1 class="page-hero__title">About Us</h1>
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span class="page-hero__breadcrumb-separator">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </span>
+        <span class="page-hero__breadcrumb-current">About</span>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- Company Overview -->
+<section class="section about-overview">
+  <div class="container">
+    <div class="about-overview__grid">
+      <div class="about-overview__image">
+        <div class="about-overview__image-main">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&h=550&fit=crop" alt="Kaptan Construction team at a project site" loading="lazy">
+        </div>
+        <div class="about-overview__experience-badge">
+          <span class="about-overview__experience-number">{{ company.stats.yearsOfExperience }}+</span>
+          <span class="about-overview__experience-text">Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div class="about-overview__content">
+        <span class="section-heading__label">Who We Are</span>
+        <h2>Trusted Leaders in Construction Excellence</h2>
+        <p>
+          {{ company.description }}
+        </p>
+        <p>
+          Our team of {{ company.stats.professionalTeam }}+ professionals combines deep expertise with modern technology
+          to create structures that serve communities and stand as testaments to engineering excellence.
+        </p>
+        <div class="about-overview__stats">
+          <div class="about-overview__stat">
+            <span class="about-overview__stat-number">{{ company.stats.completedProjects }}+</span>
+            <span class="about-overview__stat-label">Projects Completed</span>
+          </div>
+          <div class="about-overview__stat">
+            <span class="about-overview__stat-number">{{ company.stats.clients }}+</span>
+            <span class="about-overview__stat-label">Happy Clients</span>
+          </div>
+          <div class="about-overview__stat">
+            <span class="about-overview__stat-number">{{ company.stats.ongoingProjects }}</span>
+            <span class="about-overview__stat-label">Ongoing Projects</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="section section--gray mission-vision-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Our Purpose</span>
+      <h2 class="section-heading__title">Mission &amp; Vision</h2>
+      <p class="section-heading__description">
+        Guided by a clear purpose, we strive to shape the future of construction with integrity and innovation.
+      </p>
+    </div>
+    <div class="grid-2">
+      <div class="mission-card">
+        <div class="mission-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        </div>
+        <h3 class="mission-card__title">Our Mission</h3>
+        <p class="mission-card__description">{{ company.mission }}</p>
+      </div>
+      <div class="mission-card mission-card--accent">
+        <div class="mission-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </div>
+        <h3 class="mission-card__title">Our Vision</h3>
+        <p class="mission-card__description">{{ company.vision }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Values -->
+<section class="section values-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">What Drives Us</span>
+      <h2 class="section-heading__title">Our Core Values</h2>
+      <p class="section-heading__description">
+        These foundational principles guide every decision we make and every project we deliver.
+      </p>
+    </div>
+    <div class="values-grid">
+      @for (value of values; track value.title; let i = $index) {
+        <div class="value-card">
+          <div class="value-card__icon">
+            @switch (value.icon) {
+              @case ('quality') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              }
+              @case ('safety') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              }
+              @case ('integrity') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              }
+              @case ('innovation') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+              }
+              @case ('sustainability') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"></path></svg>
+              }
+              @case ('client') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              }
+              @default {
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+              }
+            }
+          </div>
+          <h3 class="value-card__title">{{ value.title }}</h3>
+          <p class="value-card__description">{{ value.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Company History Timeline -->
+<section class="section section--gray timeline-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Our Journey</span>
+      <h2 class="section-heading__title">Company History</h2>
+      <p class="section-heading__description">
+        From a small startup to a regional leader, explore the milestones that have defined our growth.
+      </p>
+    </div>
+    <div class="timeline">
+      @for (item of timeline; track item.year; let i = $index) {
+        <div class="timeline-item" [class]="i % 2 === 0 ? 'timeline-item--left' : 'timeline-item--right'">
+          <div class="timeline-item__dot">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="timeline-item__content">
+            <span class="timeline-item__year">{{ item.year }}</span>
+            <h3 class="timeline-item__title">{{ item.title }}</h3>
+            <p class="timeline-item__description">{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Leadership Team -->
+<section class="section leadership-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Our Team</span>
+      <h2 class="section-heading__title">Leadership Team</h2>
+      <p class="section-heading__description">
+        Meet the experienced professionals who guide our company toward continued success and innovation.
+      </p>
+    </div>
+    <div class="leadership-grid">
+      @for (leader of leadership; track leader.name) {
+        <div class="leader-card">
+          <div class="leader-card__avatar">{{ leader.initials }}</div>
+          <h3 class="leader-card__name">{{ leader.name }}</h3>
+          <span class="leader-card__role">{{ leader.role }}</span>
+          <p class="leader-card__description">{{ leader.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Organizational Strengths -->
+<section class="section section--gray strengths-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Our Strengths</span>
+      <h2 class="section-heading__title">Why Clients Trust Us</h2>
+      <p class="section-heading__description">
+        Our organizational capabilities enable us to deliver complex projects with consistent excellence.
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="strength-card">
+        <div class="strength-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+        </div>
+        <h3 class="strength-card__title">Modern Equipment Fleet</h3>
+        <p class="strength-card__description">State-of-the-art machinery and technology for efficient, precise, and timely construction across all project types.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <h3 class="strength-card__title">Skilled Workforce</h3>
+        <p class="strength-card__description">Over {{ company.stats.professionalTeam }} trained professionals with deep expertise across all construction disciplines.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <h3 class="strength-card__title">On-Time Delivery</h3>
+        <p class="strength-card__description">Proven track record of completing projects on schedule through meticulous planning and project management.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"></path><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+        </div>
+        <h3 class="strength-card__title">Quality Assurance</h3>
+        <p class="strength-card__description">Rigorous quality control at every stage ensures our work meets the highest industry standards and exceeds expectations.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"></path><path d="M5 20V8l7-4 7 4v12"></path><path d="M10 12h4"></path></svg>
+        </div>
+        <h3 class="strength-card__title">Diverse Portfolio</h3>
+        <p class="strength-card__description">Proven capabilities across infrastructure, commercial, residential, and industrial construction sectors.</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        </div>
+        <h3 class="strength-card__title">Regional Presence</h3>
+        <p class="strength-card__description">Operating across Turkey and internationally, with the capacity to mobilize resources for projects of any scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Safety & Quality -->
+<section class="section safety-section">
+  <div class="container">
+    <div class="safety-section__grid">
+      <div class="safety-section__content">
+        <span class="section-heading__label">Our Commitment</span>
+        <h2>Safety &amp; Quality Standards</h2>
+        <p>
+          At Kaptan Construction, safety and quality are not just policies — they are core values embedded
+          in every aspect of our operations. We adhere to the strictest international standards to protect
+          our workforce, clients, and the communities we serve.
+        </p>
+        <div class="safety-section__certifications">
+          <div class="safety-section__cert">
+            <div class="safety-section__cert-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+            <div>
+              <strong>ISO 9001</strong>
+              <span>Quality Management</span>
+            </div>
+          </div>
+          <div class="safety-section__cert">
+            <div class="safety-section__cert-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div>
+              <strong>ISO 14001</strong>
+              <span>Environmental Management</span>
+            </div>
+          </div>
+          <div class="safety-section__cert">
+            <div class="safety-section__cert-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+            <div>
+              <strong>OHSAS 18001</strong>
+              <span>Occupational Safety</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="safety-section__image">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=500&fit=crop" alt="Construction safety practices at Kaptan Construction" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__content">
+      <h2>Ready to Partner with Us?</h2>
+      <p>
+        Join the hundreds of satisfied clients who trust Kaptan Construction to deliver excellence.
+        Let's discuss how we can bring your next project to life.
+      </p>
+      <div class="cta-section__actions">
+        <a routerLink="/contact" class="btn btn--primary btn--lg">Get in Touch</a>
+        <a routerLink="/projects" class="btn btn--secondary btn--lg">View Our Projects</a>
+      </div>
+    </div>
+  </div>
+</section>

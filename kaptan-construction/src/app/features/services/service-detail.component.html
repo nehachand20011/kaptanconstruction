@@ -1,0 +1,134 @@
+@if (service(); as svc) {
+  <!-- Detail Hero -->
+  <section class="detail-hero">
+    <div class="detail-hero__bg">
+      <img [src]="svc.imageUrl" [alt]="svc.title">
+      <div class="detail-hero__overlay"></div>
+    </div>
+    <div class="container">
+      <div class="detail-hero__content">
+        <h1 class="detail-hero__title">{{ svc.title }}</h1>
+        <ol class="detail-hero__breadcrumb">
+          <li><a routerLink="/">Home</a></li>
+          <li class="detail-hero__breadcrumb-separator">&#x276F;</li>
+          <li><a routerLink="/services">Services</a></li>
+          <li class="detail-hero__breadcrumb-separator">&#x276F;</li>
+          <li><span class="detail-hero__breadcrumb-current">{{ svc.title }}</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section overview">
+    <div class="container">
+      <div class="overview__grid">
+        <div>
+          <span class="overview__label">Overview</span>
+          <p class="overview__description">{{ svc.description }}</p>
+          <a routerLink="/contact" class="btn btn--dark">
+            Get a Quote
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+        <div class="overview__image">
+          <img [src]="svc.imageUrl" [alt]="svc.title" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section section--gray benefits">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">Benefits</span>
+        <h2 class="section-heading__title">Why Choose {{ svc.title }}</h2>
+      </div>
+      <div class="benefits__grid">
+        @for (benefit of svc.benefits; track benefit) {
+          <div class="benefits__item">
+            <div class="benefits__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+            <span class="benefits__text">{{ benefit }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section features">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">Features</span>
+        <h2 class="section-heading__title">What We Deliver</h2>
+      </div>
+      <ul class="features__list">
+        @for (feature of svc.features; track feature) {
+          <li class="features__item">
+            <svg class="features__check" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            {{ feature }}
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="section section--gray related">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">Related Services</span>
+        <h2 class="section-heading__title">Explore More</h2>
+      </div>
+      <div class="related__grid">
+        @for (related of relatedServices(); track related.id) {
+          <a [routerLink]="['/services', related.slug]" class="related-card">
+            <div class="related-card__image">
+              <img [src]="related.imageUrl" [alt]="related.title" loading="lazy">
+            </div>
+            <div class="related-card__content">
+              <h3 class="related-card__title">{{ related.title }}</h3>
+              <p class="related-card__description">{{ related.shortDescription }}</p>
+              <span class="related-card__link">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-section__content">
+        <h2>Ready to Get Started?</h2>
+        <p>
+          Let our experienced team bring your {{ svc.title.toLowerCase() }} project to life.
+          Contact us today for a detailed consultation and proposal.
+        </p>
+        <div class="cta-section__actions">
+          <a routerLink="/contact" class="btn btn--primary btn--lg">Contact Us</a>
+          <a routerLink="/services" class="btn btn--secondary btn--lg">All Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <!-- Not Found -->
+  <section class="section">
+    <div class="container text-center">
+      <h2>Service Not Found</h2>
+      <p>The service you are looking for does not exist or has been moved.</p>
+      <a routerLink="/services" class="btn btn--dark" style="margin-top: 1rem;">
+        Browse All Services
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+    </div>
+  </section>
+}

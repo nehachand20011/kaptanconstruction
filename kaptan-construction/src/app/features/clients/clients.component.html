@@ -1,0 +1,174 @@
+<!-- Hero Section -->
+<section class="page-hero">
+  <div class="page-hero__bg">
+    <div class="page-hero__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="page-hero__content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item">
+            <a routerLink="/" class="breadcrumb__link">Home</a>
+          </li>
+          <li class="breadcrumb__separator" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+          </li>
+          <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">Clients</li>
+        </ol>
+      </nav>
+      <h1 class="page-hero__title">Our Clients & Partners</h1>
+      <p class="page-hero__description">
+        We are proud to collaborate with leading organizations across Turkey,
+        delivering construction excellence and building lasting partnerships.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Trusted Partners Section -->
+<section class="section partners-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Our Partners</span>
+      <h2 class="section-heading__title">Our Trusted Partners</h2>
+      <p class="section-heading__description">
+        We work with industry leaders, government agencies, and private enterprises
+        to deliver world-class construction solutions.
+      </p>
+    </div>
+
+    <div class="clients-grid">
+      @for (client of clients(); track client.id) {
+        <div class="client-card">
+          <div class="client-card__logo">
+            <span class="client-card__initials">{{ getInitials(client.name) }}</span>
+          </div>
+          <div class="client-card__info">
+            <h3 class="client-card__name">{{ client.name }}</h3>
+            <span class="client-card__industry">{{ client.industry }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section testimonials-section section--gray">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Testimonials</span>
+      <h2 class="section-heading__title">Client Testimonials</h2>
+      <p class="section-heading__description">
+        Hear directly from our partners about their experience working
+        with Kaptan Construction.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (testimonial of testimonials(); track testimonial.id) {
+        <article class="testimonial-card">
+          <div class="testimonial-card__stars">
+            @for (star of getStars(testimonial.rating); track star) {
+              <svg class="testimonial-card__star" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            }
+          </div>
+          <blockquote class="testimonial-card__quote">
+            <svg class="testimonial-card__quote-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" opacity="0.1"><path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311C9.591 11.69 11 13.166 11 15c0 1.933-1.567 3.5-3.5 3.5-1.193 0-2.31-.56-2.917-1.179zM14.583 17.321C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311C19.591 11.69 21 13.166 21 15c0 1.933-1.567 3.5-3.5 3.5-1.193 0-2.31-.56-2.917-1.179z"/></svg>
+            <p class="testimonial-card__text">{{ testimonial.content }}</p>
+          </blockquote>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">
+              {{ getInitials(testimonial.clientName) }}
+            </div>
+            <div class="testimonial-card__author-info">
+              <span class="testimonial-card__author-name">{{ testimonial.clientName }}</span>
+              <span class="testimonial-card__author-role">{{ testimonial.clientRole }}, {{ testimonial.companyName }}</span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Trust Features Section -->
+<section class="section trust-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__label">Why Choose Us</span>
+      <h2 class="section-heading__title">Why Clients Trust Us</h2>
+      <p class="section-heading__description">
+        Our commitment to excellence is reflected in every project
+        we undertake and every relationship we build.
+      </p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="m9 12 2 2 4-4"></path></svg>
+        </div>
+        <h3 class="trust-card__title">Proven Track Record</h3>
+        <p class="trust-card__description">
+          With decades of experience and hundreds of completed projects,
+          our portfolio demonstrates consistent excellence and reliability
+          in every build.
+        </p>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="9" x2="15" y1="10" y2="10"></line><line x1="12" x2="12" y1="7" y2="13"></line></svg>
+        </div>
+        <h3 class="trust-card__title">Transparent Communication</h3>
+        <p class="trust-card__description">
+          We keep clients informed at every stage with clear reporting,
+          open dialogue, and real-time project updates to ensure
+          complete visibility.
+        </p>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </div>
+        <h3 class="trust-card__title">Quality Commitment</h3>
+        <p class="trust-card__description">
+          Every material, process, and finished detail is held to the
+          highest standards. We never compromise on quality, from
+          foundation to final handover.
+        </p>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <h3 class="trust-card__title">Long-term Partnerships</h3>
+        <p class="trust-card__description">
+          We believe in building relationships that last beyond a single
+          project. Many of our clients return for multiple engagements,
+          trusting us with their most important builds.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__content">
+      <h2>Ready to Start Your Next Project?</h2>
+      <p>
+        Join our growing family of satisfied clients. Let's discuss how
+        Kaptan Construction can deliver excellence for your next venture.
+      </p>
+      <div class="cta-section__actions">
+        <a routerLink="/contact" class="btn btn--primary btn--lg">Get in Touch</a>
+        <a routerLink="/projects" class="btn btn--secondary btn--lg">View Our Projects</a>
+      </div>
+    </div>
+  </div>
+</section>

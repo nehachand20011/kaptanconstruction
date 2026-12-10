@@ -1,0 +1,153 @@
+@if (project(); as proj) {
+  <!-- Hero Section -->
+  <section class="detail-hero">
+    <div class="detail-hero__bg">
+      <img [src]="proj.imageUrl" [alt]="proj.name">
+      <div class="detail-hero__overlay"></div>
+    </div>
+    <div class="container">
+      <div class="detail-hero__content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item">
+              <a routerLink="/" class="breadcrumb__link">Home</a>
+            </li>
+            <li class="breadcrumb__separator" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+            </li>
+            <li class="breadcrumb__item">
+              <a routerLink="/projects" class="breadcrumb__link">Projects</a>
+            </li>
+            <li class="breadcrumb__separator" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+            </li>
+            <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">{{ proj.name }}</li>
+          </ol>
+        </nav>
+        <h1 class="detail-hero__title">{{ proj.name }}</h1>
+        <p class="detail-hero__location">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          {{ proj.location }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Info -->
+  <section class="section project-info">
+    <div class="container">
+      <div class="project-info__grid">
+        <div class="project-info__details">
+          <div class="info-meta">
+            <div class="info-meta__item">
+              <span class="info-meta__label">Status</span>
+              <span class="info-meta__value info-meta__value--badge" [class]="'info-meta__value--' + proj.status">
+                {{ proj.status === 'completed' ? 'Completed' : proj.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }}
+              </span>
+            </div>
+            <div class="info-meta__item">
+              <span class="info-meta__label">Category</span>
+              <span class="info-meta__value">{{ proj.category }}</span>
+            </div>
+            <div class="info-meta__item">
+              <span class="info-meta__label">Client</span>
+              <span class="info-meta__value">{{ proj.client }}</span>
+            </div>
+            @if (proj.area) {
+              <div class="info-meta__item">
+                <span class="info-meta__label">Area</span>
+                <span class="info-meta__value">{{ proj.area }}</span>
+              </div>
+            }
+            @if (proj.value) {
+              <div class="info-meta__item">
+                <span class="info-meta__label">Project Value</span>
+                <span class="info-meta__value">{{ proj.value }}</span>
+              </div>
+            }
+            @if (proj.completionYear) {
+              <div class="info-meta__item">
+                <span class="info-meta__label">Completion</span>
+                <span class="info-meta__value">{{ proj.completionYear }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="project-info__description">
+          <h2>Project Overview</h2>
+          <p>{{ proj.description }}</p>
+
+          @if (proj.features.length > 0) {
+            <h3>Key Features</h3>
+            <div class="features-list">
+              @for (feature of proj.features; track feature) {
+                <span class="feature-tag">{{ feature }}</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Projects -->
+  @if (relatedProjects().length > 0) {
+    <section class="section section--gray related-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-heading__label">Related Projects</span>
+          <h2 class="section-heading__title">More of Our Work</h2>
+        </div>
+        <div class="related-grid">
+          @for (related of relatedProjects(); track related.id) {
+            <a [routerLink]="['/projects', related.slug]" class="project-card">
+              <div class="project-card__image">
+                <img [src]="related.imageUrl" [alt]="related.name" loading="lazy">
+                <div class="project-card__status" [class]="'project-card__status--' + related.status">
+                  {{ related.status === 'completed' ? 'Completed' : related.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }}
+                </div>
+              </div>
+              <div class="project-card__content">
+                <span class="project-card__category">{{ related.category }}</span>
+                <h3 class="project-card__title">{{ related.name }}</h3>
+                <p class="project-card__location">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  {{ related.location }}
+                </p>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-section__content">
+        <h2>Interested in a Similar Project?</h2>
+        <p>
+          Let us help you bring your construction vision to life. Contact our team
+          to discuss your next project.
+        </p>
+        <div class="cta-section__actions">
+          <a routerLink="/contact" class="btn btn--primary btn--lg">Contact Us</a>
+          <a routerLink="/projects" class="btn btn--secondary btn--lg">View All Projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <!-- Not Found -->
+  <section class="section not-found">
+    <div class="container">
+      <div class="not-found__content">
+        <h2>Project Not Found</h2>
+        <p>The project you are looking for does not exist or has been removed.</p>
+        <a routerLink="/projects" class="btn btn--dark">Browse All Projects</a>
+      </div>
+    </div>
+  </section>
+}

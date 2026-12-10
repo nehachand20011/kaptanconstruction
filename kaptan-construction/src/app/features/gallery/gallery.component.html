@@ -1,0 +1,104 @@
+<section class="gallery-hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Our Gallery</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="separator">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="current">Gallery</span>
+    </nav>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+    <div class="gallery-intro">
+      <h2>Explore Our Work</h2>
+      <p>Browse through our portfolio of completed projects, construction milestones, equipment fleet, and team moments.</p>
+    </div>
+
+    <div class="filter-bar">
+      @for (cat of categories; track cat.value) {
+        <button
+          class="filter-pill"
+          [class.active]="activeCategory() === cat.value"
+          (click)="setCategory(cat.value)">
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <div class="gallery-grid">
+      @for (item of filteredItems; track item.id; let idx = $index) {
+        <div
+          class="gallery-item"
+          [class.span-2]="idx === 0 || idx === 5"
+          (click)="openLightbox(idx)">
+          <img [src]="item.imageUrl" [alt]="item.title" loading="lazy" />
+          <div class="item-overlay">
+            <span class="item-category">{{ item.category }}</span>
+            <h3 class="item-title">{{ item.title }}</h3>
+            <div class="view-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 16L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (filteredItems.length === 0) {
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <rect x="8" y="12" width="48" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24" cy="28" r="5" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 44L22 34L30 40L42 28L56 42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p>No items found in this category.</p>
+      </div>
+    }
+  </div>
+</section>
+
+@if (lightboxOpen()) {
+  <div class="lightbox-overlay" (click)="closeLightbox()">
+    <div class="lightbox-container" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" (click)="closeLightbox()" aria-label="Close lightbox">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <button class="lightbox-nav lightbox-prev" (click)="prevImage()" aria-label="Previous image">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M20 6L10 16L20 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="lightbox-content">
+        <img
+          [src]="filteredItems[lightboxIndex()]?.imageUrl"
+          [alt]="filteredItems[lightboxIndex()]?.title"
+          class="lightbox-image" />
+        <div class="lightbox-info">
+          <span class="lightbox-category">{{ filteredItems[lightboxIndex()]?.category }}</span>
+          <h3 class="lightbox-title">{{ filteredItems[lightboxIndex()]?.title }}</h3>
+          <p class="lightbox-counter">{{ lightboxIndex() + 1 }} / {{ filteredItems.length }}</p>
+        </div>
+      </div>
+
+      <button class="lightbox-nav lightbox-next" (click)="nextImage()" aria-label="Next image">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M12 6L22 16L12 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+}
