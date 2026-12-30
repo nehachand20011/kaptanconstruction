@@ -6,7 +6,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'CAT 390F Excavator',
     type: 'Excavator',
     description: 'Heavy-duty hydraulic excavator for large-scale earthmoving and quarrying operations.',
-    imageUrl: 'https://images.unsplash.com/photo-1572297688042-3a7f0e17cfce?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Operating Weight': '89,400 kg', Engine: 'C18 ACERT 522 hp', 'Bucket Capacity': '5.1 m³', 'Max Dig Depth': '8,920 mm' },
   },
   {
@@ -14,7 +14,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Komatsu D65P Dozer',
     type: 'Bulldozer',
     description: 'Versatile crawler dozer for grading, leveling, and material pushing on construction sites.',
-    imageUrl: 'https://images.unsplash.com/photo-1621922688758-50d6e7821e10?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Operating Weight': '20,100 kg', Engine: 'Komatsu SAA6D107E 150 hp', 'Blade Capacity': '5.6 m³', 'Max Speed': '10.5 km/h' },
   },
   {
@@ -22,7 +22,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Liebherr LTM 1300 Crane',
     type: 'Mobile Crane',
     description: 'All-terrain mobile crane with 300-tonne capacity for heavy lifting operations.',
-    imageUrl: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Max Capacity': '300 tonnes', 'Max Boom Length': '78 m', Engine: 'Liebherr D946 A7 450 hp', 'Max Lifting Height': '100 m' },
   },
   {
@@ -30,7 +30,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'CAT 980M Loader',
     type: 'Wheel Loader',
     description: 'High-performance wheel loader for material handling, stockpile management, and loading.',
-    imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Operating Weight': '23,500 kg', Engine: 'Cat C15 345 hp', 'Bucket Capacity': '4.2 m³', 'Breakout Force': '172 kN' },
   },
   {
@@ -38,7 +38,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'BOMAG BW 213 Roller',
     type: 'Road Roller',
     description: 'Single-drum vibratory roller for compaction of soil, gravel, and asphalt surfaces.',
-    imageUrl: 'https://images.unsplash.com/photo-1590419690008-905895e93814?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Operating Weight': '13,850 kg', Engine: 'Deutz TCD 2013 160 hp', 'Drum Width': '2,130 mm', 'Centrifugal Force': '265 kN' },
   },
   {
@@ -46,7 +46,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Schwing Stetter S 58 SX',
     type: 'Concrete Pump',
     description: 'Truck-mounted concrete pump with 58-meter boom for high-rise and large-scale pours.',
-    imageUrl: 'https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Boom Length': '58 m', 'Output Capacity': '160 m³/h', Sections: '6-zoom', 'Pipeline Diameter': '125 mm' },
   },
   {
@@ -54,7 +54,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Volvo A40G Dump Truck',
     type: 'Articulated Hauler',
     description: 'Off-road articulated hauler for transporting materials across challenging terrain.',
-    imageUrl: 'https://images.unsplash.com/photo-1519682577862-f28f2ced8037?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Payload Capacity': '40 tonnes', Engine: 'Volvo D16 515 hp', 'Heaped Capacity': '24 m³', 'Max Speed': '55 km/h' },
   },
   {
@@ -62,7 +62,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Hitachi ZX350LC Excavator',
     type: 'Excavator',
     description: 'Mid-size excavator ideal for urban construction and utility work.',
-    imageUrl: 'https://images.unsplash.com/photo-1572297688042-3a7f0e17cfce?w=800&h=600&fit=crop',
+    imageUrl: '/assets/images/logo/Build-a-House-in-Nepal-1.png',
     specifications: { 'Operating Weight': '35,300 kg', Engine: 'Isuzu AA-6BG1TRC 202 hp', 'Bucket Capacity': '1.94 m³', 'Max Dig Depth': '7,590 mm' },
   },
 ];

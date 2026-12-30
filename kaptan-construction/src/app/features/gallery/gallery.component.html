@@ -36,7 +36,7 @@
       @for (item of filteredItems; track item.id; let idx = $index) {
         <div
           class="gallery-item"
-          [class.span-2]="idx === 0 || idx === 5"
+          [class.span-2]="idx === 2 || idx === 3|| idx === 8"
           (click)="openLightbox(idx)">
           <img [src]="item.imageUrl" [alt]="item.title" loading="lazy" />
           <div class="item-overlay">

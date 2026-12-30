@@ -5,7 +5,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: '1',
     title: 'Senior Site Engineer',
     department: 'Engineering',
-    location: 'Istanbul, Turkey',
+    location: 'Kathmandu, Nepal',
     type: 'full-time',
     description:
       'We are looking for an experienced Senior Site Engineer to oversee construction activities on-site, ensuring work meets quality standards, safety regulations, and project timelines.',
@@ -22,7 +22,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: '2',
     title: 'Project Manager',
     department: 'Project Management',
-    location: 'Ankara, Turkey',
+    location: 'Bhaktapur, Nepal',
     type: 'full-time',
     description:
       'Seeking a seasoned Project Manager to lead large-scale construction projects from inception through completion. Must be capable of managing budgets, schedules, teams, and client relationships.',
@@ -39,7 +39,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: '3',
     title: 'Safety Officer',
     department: 'Health & Safety',
-    location: 'Izmir, Turkey',
+    location: 'Pokhara, Nepal',
     type: 'full-time',
     description:
       'Join our health and safety team to ensure all construction activities comply with safety regulations. Conduct site inspections, safety training, and incident investigations.',
@@ -56,7 +56,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: '4',
     title: 'Structural Engineer',
     department: 'Engineering',
-    location: 'Istanbul, Turkey',
+    location: 'Lalitpur, Nepal',
     type: 'full-time',
     description:
       'Design and analyze structural systems for buildings, bridges, and infrastructure projects. Work closely with architects and construction teams to ensure structural integrity and compliance.',
@@ -73,7 +73,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: '5',
     title: 'Construction Accountant',
     department: 'Finance',
-    location: 'Istanbul, Turkey',
+    location: 'Biratnagar, Nepal',
     type: 'full-time',
     description:
       'Manage financial operations for construction projects including cost tracking, budgeting, invoicing, and financial reporting. Ensure accurate project cost management.',
@@ -90,7 +90,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: '6',
     title: 'Heavy Equipment Operator',
     department: 'Operations',
-    location: 'Bursa, Turkey',
+    location: 'Birganj, Nepal',
     type: 'full-time',
     description:
       'Operate heavy construction equipment including excavators, bulldozers, and cranes. Ensure safe and efficient operation in compliance with site safety protocols.',
